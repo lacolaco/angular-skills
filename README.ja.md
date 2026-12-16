@@ -9,3 +9,7 @@ npx skills add lacolaco/skills --skill angular-update-guide
 ```
 
 このリポジトリからインストールした場合は、古いコピーを削除し、`lacolaco/skills`から入れ直してください。
+
+## ライセンス
+
+[MIT](./LICENSE) © Suguru Inatomi
