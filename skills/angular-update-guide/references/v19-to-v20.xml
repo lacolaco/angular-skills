@@ -83,4 +83,7 @@
   <step id="20.0.0_router_generate_error_redirectTo_and_canMatch_incompatible_together" phase="during">
     Route configurations are now validated more rigorously. Routes that combine `redirectTo` and `canMatch` protections will generate an error, as these properties are incompatible together by default.
   </step>
+  <step id="20.0.0_bind_plain_urls_to_unsanitized_media_attributes" phase="during">
+    Angular no longer sanitizes some URL bindings that cannot execute scripts, such as `&lt;source [src]&gt;`, `&lt;audio [src]&gt;`, `&lt;track [src]&gt;`, `&lt;input [src]&gt;` and `&lt;video [poster]&gt;`. `&lt;img [src]&gt;` and `&lt;video [src]&gt;` are not affected. Values created with `bypassSecurityTrustUrl` or `bypassSecurityTrustResourceUrl`, including the ones returned by a pipe, are no longer unwrapped for these bindings and are rendered as a `SafeValue must use [property]=binding` string. `null` and `undefined` are also no longer converted to an empty string. Bind a plain string URL instead.
+  </step>
 </update-guide>
