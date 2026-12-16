@@ -1,82 +1,15 @@
 # angular-skills
 
-[English](./README.md)
-
-Angular を扱うための Agent Skill を集めたリポジトリです。
-公式の [`angular/skills`](https://github.com/angular/skills) を代替するものではなく、公式スキルがカバーしていない範囲を補います。
-
-**非公式です。** このリポジトリは Google および Angular チームとの提携も、承認も、サポートも受けていません。
-
-## Skills
-
-- **`angular-update-guide`**：Angular の v6 から v22 まで、メジャーからメジャーへの各ステップにおける破壊的変更と移行項目。[angular/angular](https://github.com/angular/angular) にある [Angular Update Guide](https://angular.dev/update-guide) のデータから生成しているので、エージェントはドキュメントサイトを見に行かずに直接読めます。リファレンスデータのみで、更新の実行手順は含みません。
-
-## インストール
+**移転しました。**
+`angular-update-guide`は、ほかのAngularスキルとともに[lacolaco/skills](https://github.com/lacolaco/skills)へ移りました。
+このリポジトリはアーカイブ済みで、今後は更新しません。
 
 ```sh
-# プロジェクトに入れる
-npx skills add lacolaco/angular-skills
-
-# ユーザー全体に入れる
-npx skills add lacolaco/angular-skills -g
-
-# スキルを 1 つだけ入れる
-npx skills add lacolaco/angular-skills -s angular-update-guide
+npx skills add lacolaco/skills --skill angular-update-guide
 ```
 
-## Usage
-
-### `angular-update-guide` : メジャー間で何が壊れるか
-
-もともと投げるつもりだった依頼の中で働きます。
-スキルの名前を出す必要はありません。
-
-> このプロジェクトを Angular 21 に上げて。
-
-> いま v18 で、v21 まで行きたい。メジャーを 1 つずつ進める形で案内して、各ステップで何が壊れるか教えて。
-
-着手を決める前の調査にも使えます。
-
-> このコードベースで Angular 20 から 21 の間に何が壊れる？まだ何も変更しないで、まずリストを見せて。
-
-**設計上の選択**
-
-- **v6 より前からの更新は対象外です。** 上流も同じ境界を引いています。Update Guide は v6 未満を推奨項目の一覧ではなく `renderPreV6Instructions()` に渡しています。
-- **複雑度レベルを持ちません。** 上流の `Basic` / `Medium` / `Advanced` は、一度に人間の前へ出す項目数を抑えるための目盛りです。ファイル全体を読むエージェントにその制約はありません。属性として残しても、上流が更新の一部と見なしている項目を落とす根拠に使われるだけなので、生成時に捨てています。
-- **オプション条件で事前に絞り込みません。** Angular Material、ngUpgrade、Windows の条件は属性として項目に残します。どれが該当するかは、対象プロジェクトの `package.json`、ソース、実行環境を読んで判断します。あらかじめ設定したフィルタより正確だからです。
-
-## 必要なもの
-
-- インストール先には何も要りません。スキルは実行時依存を持たない素のテキストファイルです。
-- このリポジトリで作業するには Node.js v22 以降と `pnpm` が要ります。
-
-## リポジトリの構成
-
-```
-skills/<name>/         npx skills add がインストールする対象。SKILL.md とその隣のファイル
-tools/<name>/          そのスキルのビルド（持つ場合）
-upstream/angular/      angular/angular にピンした git submodule。上流のソースを要するビルドが読む
-```
-
-1 つのスキルに属するものはすべてその名前の下にまとめてあるので、2 つ目のスキルを追加しても既存のものに触れずに済みます。
-
-`upstream/angular` は angular/angular の特定コミットにピンした git submodule です。
-生成物がどの上流コミットからビルドされたかを、リポジトリ自身が宣言していることになります。
-angular/angular は巨大なモノレポなので、`adev/src/app/features/update` だけを sparse checkout しています（`.gitmodules` を参照）。
-
-`angular-update-guide` のビルドは、submodule から Update Guide のソースを読んでリファレンスファイルを一度に書き出します。
-日次のワークフローが submodule を進めて再ビルドし、リファレンスに実際の変化があったときだけプルリクエストを開きます。
-ビルドは決定論的なので、差分が出たということは上流が動いたということです。
-
-```sh
-git submodule update --init              # 初回のみ。upstream/angular を取得する
-pnpm install
-pnpm run build:angular-update-guide      # references/ と SKILL.md の生成領域を書き換える
-pnpm test
-```
+このリポジトリからインストールした場合は、古いコピーを削除し、`lacolaco/skills`から入れ直してください。
 
 ## ライセンス
 
 [MIT](./LICENSE) © Suguru Inatomi
-
-生成されたリファレンスの内容は [angular/angular](https://github.com/angular/angular) に由来します。こちらも MIT ライセンスです。
